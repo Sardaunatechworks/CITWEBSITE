@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Information Technology - Federal University Dutse</title>
+    <style>
+        * {
+            margin: 0; /* FIXED: Added missing colon and value */
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .login-btn {
+            background: #ff6b6b;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><polygon fill="%23764ba2" points="0,600 1200,400 1200,600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* News & Events */
+        .news-events {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-item {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+            transition: background 0.3s;
+        }
+
+        .news-item:hover {
+            background: #e9ecef;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            color: #1e3c72;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mission & Vision */
+        .mission-vision {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .mv-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .mv-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2a5298;
+            padding-top: 1rem;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a67d8;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: #667eea;
+            color: white;
+            padding: 1rem 0;
+            margin-top: 80px;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .dashboard-content {
+            display: flex;
+            min-height: calc(100vh - 160px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            padding: 2rem 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .main-panel {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #1e3c72;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="logo fud.png" alt="FUD Logo" style="width: 36px; height: 36px; border-radius: 50%;">
+                </div>
+                FUD IT Department
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#about" onclick="showSection('about')">About</a></li>
+                    <li><a href="#courses" onclick="showSection('courses')">Courses</a></li>
+                    <li><a href="#news" onclick="showSection('news')">News</a></li>
+                    <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+                    <li><a href="#" class="login-btn" onclick="showLogin()">Login</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="page-section">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to IT Department</h1>
+                    <p>Empowering Tomorrow's Tech Leaders at Federal University Dutse</p>
+                    <div class="cta-buttons">
+                        <a href="#courses" class="cta-btn cta-primary" onclick="showSection('courses')">Explore Programs</a>
+                        <a href="#about" class="cta-btn cta-secondary" onclick="showSection('about')">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section">
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature-card" onclick="showSection('news')">
+                            <div class="feature-icon">📰</div>
+                            <h3>Latest News & Events</h3>
+                            <p>Stay updated with department announcements, upcoming events, and important academic dates.</p>
+                        </div>
+                        <div class="feature-card" onclick="showSection('courses')">
+                            <div class="feature-icon">📚</div>
+                            <h3>Course Offerings</h3>
+                            <p>Comprehensive programs in Computer Science, Information Systems, and emerging technologies.</p>
+                        </div>
+                        <div class="feature-card" onclick="showLogin()">
+                            <div class="feature-icon">👥</div>
+                            <h3>Student Portal</h3>
+                            <p>Access course materials, assignments, grades, and communicate with faculty members.</p>
+                        </div>
+                        <div class="feature-card" onclick="showSection('contact')">
+                            <div class="feature-icon">📞</div>
+                            <h3>Get in Touch</h3>
+                            <p>Contact our faculty and staff for academic guidance, research opportunities, and support.</p>
+                        </div>
+                    </div>
+
+                    <div class="news-events">
+                        <h2 style="text-align: center; color: #1e3c72; margin-bottom: 2rem;">Recent Updates</h2>
+                        <div class="news-grid">
+                            <div class="news-item">
+                                <div class="news-date">December 15, 2024</div>
+                                <div class="news-title">New AI & Machine Learning Lab Opens</div>
+                                <p>State-of-the-art laboratory equipped with high-performance computing resources for advanced research.</p>
+                            </div>
+                            <div class="news-item">
+                                <div class="news-date">December 10, 2024</div>
+                                <div class="news-title">Registration for Spring Semester 2025</div>
+                                <p>Online registration now open for all undergraduate and postgraduate programs. Deadline: January 15, 2025.</p>
+                            </div>
+                            <div class="news-item">
+                                <div class="news-date">December 5, 2024</div>
+                                <div class="news-title">Industry Partnership Program Launch</div>
+                                <p>New collaboration with leading tech companies for internships and job placement opportunities.</p>
+                            </div>
+                            <div class="news-item">
+                                <div class="news-date">November 28, 2024</div>
+                                <div class="news-title">Research Conference 2025 Call for Papers</div>
+                                <p>Submit your research papers for the Annual IT Research Conference. Submission deadline: February 1, 2025.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section mission-vision">
+                <div class="container">
+                    <h2 class="section-title" style="color: white;">Our Mission & Vision</h2>
+                    <div class="mv-grid">
+                        <div class="mv-card">
+                            <h3>🎯 Our Mission</h3>
+                            <p>To provide world-class education in Information Technology, fostering innovation, research excellence, and developing skilled professionals who contribute meaningfully to society and the global technology landscape.</p>
+                        </div>
+                        <div class="mv-card">
+                            <h3>👁️ Our Vision</h3>
+                            <p>To be a leading center of excellence in Information Technology education and research in Nigeria and Africa, recognized for producing graduates who are innovative leaders in the digital transformation era.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="page-section" style="display: none;">
+            <div class="section" style="padding-top: 120px;">
+                <div class="container">
+                    <h2 class="section-title">About Our Department</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 1rem;">Department Overview</h3>
+                            <p style="margin-bottom: 1rem;">The Department of Information Technology at Federal University Dutse was established in 2011 with the vision of becoming a center of excellence in IT education and research. We are committed to providing students with cutting-edge knowledge and practical skills in various areas of Information Technology.</p>
+                            <p>Our department offers undergraduate and postgraduate programs that prepare students for successful careers in the rapidly evolving technology industry. We maintain strong industry partnerships and emphasize hands-on learning through modern laboratories and research facilities.</p>
+                        </div>
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 1rem;">Our Mission</h3>
+                            <p style="margin-bottom: 1rem;">To provide world-class education in Information Technology, fostering innovation, research excellence, and developing skilled professionals who contribute meaningfully to society and the global technology landscape.</p>
+                            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+
+                                 <h3 style="color: #1e3c72; margin-bottom: 1rem;">Our Vision</h3>
+                            <p style="margin-bottom: 1rem;">To be a leading department in Information Technology education and research, fostering innovation and excellence.</p>
+                            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                              
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                        <h3 style="color: #1e3c72; margin-bottom: 1.5rem; text-align: center;">Our Faculty</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                            <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                                <img src="dean.png" alt="Dean" style="width: 100%; border-radius: 10px;">
+                                <h4>Ass. Prof. Salim Ahmad</h4>
+                                <p>Dean Faculty of Computing</p>
+                                <p style="font-size: 0.9rem; color: #666;">Cloud Computing Security</p>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                                <img src="Malam Ahmad LCo.png" alt="" style="width: 100%; border-radius: 10px;">
+                                <h4>Malam Ahmad Ibrahim Abdullahi</h4>
+                                <p>Level Co-ordinator, Assistant Exam Officer</p>
+                                <p style="font-size: 0.9rem; color: #666;">System Analysis and Design</p>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                                <img src="Malam Abba Dauda.png" alt="Dr. S. Usman" style="width: 100%; border-radius: 10px;">
+                                <h4>Malam Abba Dauda</h4>
+                                <p>Lecturer</p>
+                                <p style="font-size: 0.9rem; color: #666;">Data Science, Machine Learning</p>
+                            </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="page-section" style="display: none;">
+            <div class="section" style="padding-top: 120px;">
+                <div class="container">
+                    <h2 class="section-title">Our Programs & Courses</h2>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎓</div>
+                            <h3>BSc. Information Technology</h3>
+                            <p><strong>Duration:</strong> 4 Years</p>
+                            <p>Comprehensive undergraduate program covering programming, database systems, networking, web development, and emerging technologies.</p>
+                            <div style="margin-top: 1rem;">
+                                <strong>Core Courses:</strong>
+                                <ul style="text-align: left; margin: 0.5rem 0;">
+                                    <li>Programming Fundamentals</li>
+                                    <li>Data Structures & Algorithms</li>
+                                    <li>Database Management Systems</li>
+                                    <li>Computer Networks</li>
+                                    <li>Software Engineering</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">📚</div>
+                            <h3>Masters Information Technology</h3>
+                            <p><strong>Duration:</strong> 2 Years</p>
+                            <p>Advanced postgraduate program focusing on specialized areas of IT with research components and industry collaboration.</p>
+                            <div style="margin-top: 1rem;">
+                                <strong>Specializations:</strong>
+                                <ul style="text-align: left; margin: 0.5rem 0;">
+                                    <li>Artificial Intelligence</li>
+                                    <li>Cybersecurity</li>
+                                    <li>Data Science</li>
+                                    <li>Cloud Computing</li>
+                                    <li>Mobile App Development</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">🔬</div>
+                            <h3>Ph.D. Information Technology</h3>
+                            <p><strong>Duration:</strong> 3-5 Years</p>
+                            <p>Research-intensive doctoral program for candidates seeking to advance knowledge in Information Technology through original research.</p>
+                            <div style="margin-top: 1rem;">
+                                <strong>Research Areas:</strong>
+                                <ul style="text-align: left; margin: 0.5rem 0;">
+                                    <li>Machine Learning & AI</li>
+                                    <li>Information Security</li>
+                                    <li>Human-Computer Interaction</li>
+                                    <li>Distributed Systems</li>
+                                    <li>IoT and Smart Systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h3 style="color: #1e3c72; margin-bottom: 1.5rem; text-align: center;">Current Semester Courses</h3>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #667eea; color: white;">
+                                        <th style="padding: 1rem; text-align: left;">Course Code</th>
+                                        <th style="padding: 1rem; text-align: left;">Course Title</th>
+                                        <th style="padding: 1rem; text-align: left;">Level</th>
+                                        <th style="padding: 1rem; text-align: left;">Credits</th>
+                                        <th style="padding: 1rem; text-align: left;">Lecturer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 1rem;">CIT 101</td>
+                                        <td style="padding: 1rem;">Introduction to Computing</td>
+                                        <td style="padding: 1rem;">100 Level</td>
+                                        <td style="padding: 1rem;">3</td>
+                                        <td style="padding: 1rem;">Dr. H. Aliyu</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 1rem;">CIT 201</td>
+                                        <td style="padding: 1rem;">Programming in Java</td>
+                                        <td style="padding: 1rem;">200 Level</td>
+                                        <td style="padding: 1rem;">3</td>
+                                        <td style="padding: 1rem;">Prof. A. Mohammed</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 1rem;">CIT 301</td>
+                                        <td style="padding: 1rem;">Database Management Systems</td>
+                                        <td style="padding: 1rem;">300 Level</td>
+                                        <td style="padding: 1rem;">3</td>
+                                        <td style="padding: 1rem;">Dr. F. Ibrahim</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #eee;">
+                                        <td style="padding: 1rem;">CIT 401</td>
+                                        <td style="padding: 1rem;">Network Security</td>
+                                        <td style="padding: 1rem;">400 Level</td>
+                                        <td style="padding: 1rem;">3</td>
+                                        <td style="padding: 1rem;">Dr. S. Usman</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="page-section" style="display: none;">
+            <div class="section" style="padding-top: 120px;">
+                <div class="container">
+                    <h2 class="section-title">News & Events</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                        <div>
+                            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                                <h3 style="color: #1e3c72; margin-bottom: 1rem;">📰 Latest News</h3>
+                                
+                                <article style="border-bottom: 2px solid #f0f0f0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">December 15, 2024</div>
+                                    <h4 style="color: #1e3c72; margin-bottom: 1rem;">New AI & Machine Learning Laboratory Officially Opens</h4>
+                                    <p>The Department of Information Technology is proud to announce the opening of our state-of-the-art Artificial Intelligence and Machine Learning laboratory. The facility features high-performance computing servers, GPU clusters for deep learning research, and specialized software for AI development.</p>
+                                    <p>The laboratory will support both undergraduate and postgraduate research projects, with a focus on practical applications in healthcare, agriculture, and smart city solutions. Students will have access to industry-standard tools and frameworks including TensorFlow, PyTorch, and specialized AI development environments.</p>
+                                </article>
+
+                                <article style="border-bottom: 2px solid #f0f0f0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">December 10, 2024</div>
+                                    <h4 style="color: #1e3c72; margin-bottom: 1rem;">Spring Semester 2025 Registration Now Open</h4>
+                                    <p>Online course registration for the Spring 2025 semester is now available through the student portal. All students are encouraged to meet with their academic advisors before registering for courses.</p>
+                                    <ul style="margin: 1rem 0; margin-left: 1.5rem;">
+                                        <li>Registration Deadline: January 15, 2025</li>
+                                        <li>Late Registration: January 16-20, 2025 (with penalty)</li>
+                                        <li>Classes Begin: January 22, 2025</li>
+                                    </ul>
+                                </article>
+
+                                <article style="border-bottom: 2px solid #f0f0f0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">December 5, 2024</div>
+                                    <h4 style="color: #1e3c72; margin-bottom: 1rem;">Industry Partnership Program Launched</h4>
+                                    <p>We are excited to announce new partnerships with leading technology companies including Microsoft, IBM, and local tech startups. These partnerships will provide:</p>
+                                    <ul style="margin: 1rem 0; margin-left: 1.5rem;">
+                                        <li>Internship opportunities for students</li>
+                                        <li>Guest lectures from industry experts</li>
+                                        <li>Access to professional certification programs</li>
+                                        <li>Job placement assistance for graduates</li>
+                                    </ul>
+                                </article>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                                <h3 style="color: #1e3c72; margin-bottom: 1rem;">📅 Upcoming Events</h3>
+                                
+                                <div style="border-left: 4px solid #ff6b6b; padding-left: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #ff6b6b; font-weight: bold; font-size: 0.9rem;">January 10, 2025</div>
+                                    <h4 style="margin: 0.5rem 0;">Orientation for New Students</h4>
+                                    <p style="font-size: 0.9rem; color: #666;">Welcome session for incoming students</p>
+                                </div>
+
+                                <div style="border-left: 4px solid #ff6b6b; padding-left: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #ff6b6b; font-weight: bold; font-size: 0.9rem;">January 25, 2025</div>
+                                    <h4 style="margin: 0.5rem 0;">Tech Talk: Future of AI</h4>
+                                    <p style="font-size: 0.9rem; color: #666;">Guest lecture by Dr. Sarah Chen, Microsoft Research</p>
+                                </div>
+
+                                <div style="border-left: 4px solid #ff6b6b; padding-left: 1rem; margin-bottom: 1.5rem;">
+                                    <div style="color: #ff6b6b; font-weight: bold; font-size: 0.9rem;">February 15, 2025</div>
+                                    <h4 style="margin: 0.5rem 0;">Annual IT Research Conference</h4>
+                                    <p style="font-size: 0.9rem; color: #666;">Student and faculty research presentations</p>
+                                </div>
+                            </div>
+
+                            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
+                                <h3 style="margin-bottom: 1rem;">📢 Important Notice</h3>
+                                <p>All students must update their contact information in the student portal before the start of the new semester.</p>
+                                <button style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 25px; margin-top: 1rem; cursor: pointer;" onclick="showLogin()">Update Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section contact-section" style="display: none;">
+            <div style="padding-top: 120px;">
+                <div class="container">
+                    <h2 class="section-title">Contact Us</h2>
+                    
+                    <div class="contact-form">
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 1.5rem;">Get In Touch</h3>
+                            <form id="contactForm" onsubmit="submitContactForm(event)">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" required placeholder="Enter your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" required placeholder="Enter your email address">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                                </div>
+                                <div class="form-group">
+                                    <label for="category">Inquiry Category</label>
+                                    <select id="category" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                        <option value="">Select category</option>
+                                        <option value="admission">Admission Inquiry</option>
+                                        <option value="academic">Academic Information</option>
+                                        <option value="research">Research Collaboration</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subject">Subject *</label>
+                                    <input type="text" id="subject" required placeholder="Brief subject of your message">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message *</label>
+                                    <textarea id="message" rows="6" required placeholder="Please provide detailed information about your inquiry..."></textarea>
+                                </div>
+                                <button type="submit" class="submit-btn">Send Message</button>
+                            </form>
+                        </div>
+                        
+                        <div class="contact-info">
+                            <h3 style="color: #1e3c72; margin-bottom: 1.5rem;">Contact Information</h3>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">📍</div>
+                                <div>
+                                    <strong>Department Address</strong><br>
+                                    Department of Information Technology<br>
+                                    Federal University Dutse<br>
+                                    PMB 7156, Dutse<br>
+                                    Jigawa State, Nigeria
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div>
+                                    <strong>Phone Numbers</strong><br>
+                                    Office: +234 123 456 789<br>
+                                    
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div>
+                                    <strong>Email Addresses</strong><br>
+                                    General: it@fud.edu.ng<br>
+                                    HOD: hod.it@fud.edu.ng<br>
+                                    Admissions: admissions.it@fud.edu.ng
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">🕒</div>
+                                <div>
+                                    <strong>Office Hours</strong><br>
+                                    Monday - Friday: 8:00 AM - 5:00 PM<br>
+                                    Saturday: 9:00 AM - 2:00 PM<br>
+                                    Sunday: Closed
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem; padding: 1rem; background: #e8f4f8; border-radius: 8px;">
+                                <h4 style="color: #1e3c72; margin-bottom: 0.5rem;">Quick Response</h4>
+                                <p style="font-size: 0.9rem;">We typically respond to inquiries within 24-48 hours during business days. For urgent matters, please call our office directly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h2 style="color: #1e3c72; margin-bottom: 1.5rem; text-align: center;">Login to Portal</h2>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; justify-content: center;">
+                <button class="user-type-btn active" onclick="setUserType('student')" data-type="student" style="padding: 10px 20px; border: 2px solid #667eea; background: #667eea; color: white; border-radius: 25px; cursor: pointer;">Student</button>
+                <button class="user-type-btn" onclick="setUserType('staff')" data-type="staff" style="padding: 10px 20px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 25px; cursor: pointer;">Staff</button>
+                <button class="user-type-btn" onclick="setUserType('lecturer')" data-type="lecturer" style="padding: 10px 20px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 25px; cursor: pointer;">Lecturer</button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginId">User ID / Email</label>
+                    <input type="text" id="loginId" required placeholder="Enter your ID or email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="submit-btn" style="margin-right: 1rem;">Login</button>
+                    <a href="#" style="color: #667eea; text-decoration: none;">Forgot Password?</a>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <p>New student? <a href="#" onclick="showRegisterModal()" style="color: #667eea;">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
+            <h2 style="color: #1e3c72; margin-bottom: 1.5rem; text-align: center;">Student Registration</h2>
+            <form id="registerForm" onsubmit="handleRegistration(event)">
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" required placeholder="Enter your email address">
+                </div>
+                <div class="form-group">
+                    <label for="regStudentId">Registration Number/ Staff Number</label>
+                    <input type="text" id="regStudentId" required placeholder="Enter your ID">
+                </div>
+                <div class="form-group">
+                    <label for="regLevel">Current Level</label>
+                    <select id="regLevel" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                        <option value="">Select your level</option>
+                        <option value="100">100 Level</option>
+                        <option value="200">200 Level</option>
+                        <option value="300">300 Level</option>
+                        <option value="400">400 Level</option>
+                        <option value="msc">M.Tech</option>
+                        <option value="phd">Ph.D</option>
+                    </select>
+                </div>
+                <!-- Role Selection Added -->
+                <div class="form-group">
+                    <label for="regRole">Register As</label>
+                    <select id="regRole" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                        <option value="">Select role</option>
+                        <option value="student">Student</option>
+                        <option value="staff">Staff</option>
+                        <option value="lecturer">Lecturer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required placeholder="Confirm your password">
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="submit-btn">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-nav">
+                <h2>Student Dashboard</h2>
+                <div class="user-info">
+                    <div class="avatar" id="studentAvatar">SA</div>
+                    <span id="studentName">Sulaiman Auwalu</span>
+                    <button onclick="logout()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; margin-left: 15px; cursor: pointer;">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="dashboard-link active" onclick="showDashboardSection('student-overview')">📊 Dashboard</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('student-courses')">📚 My Courses</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('student-profile')">👤 Profile</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('student-assignments')">📝 Assignments</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('student-results')">📋 Results</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('student-gallery')">📸 Gallery</a></li>
+                </ul>
+            </div>
+            
+            <div class="main-panel">
+                <div id="student-overview" class="dashboard-section">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Welcome Back, Sulaiman!</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div>Enrolled Courses</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div>Pending Assignments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">85%</div>
+                            <div>Average Grade</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">92%</div>
+                            <div>Attendance Rate</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                        <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h4 style="color: #1e3c72; margin-bottom: 1rem;">Recent Activities</h4>
+                            <div style="border-left: 4px solid #ff6b6b; padding-left: 1rem; margin-bottom: 1rem;">
+                                <strong>Assignment Submitted</strong><br>
+                                <small style="color: #666;">Database Design Project - 2 hours ago</small>
+                            </div>
+                            <div style="border-left: 4px solid #667eea; padding-left: 1rem; margin-bottom: 1rem;">
+                                <strong>New Course Material</strong><br>
+                                <small style="color: #666;">Network Security - Lecture Notes Ch.5</small>
+                            </div>
+                            <div style="border-left: 4px solid #28a745; padding-left: 1rem;">
+                                <strong>Grade Released</strong><br>
+                                <small style="color: #666;">Software Engineering Mid-term: A-</small>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h4 style="color: #1e3c72; margin-bottom: 1rem;">Upcoming Deadlines</h4>
+                            <div style="margin-bottom: 1rem; padding: 1rem; background: #fff3cd; border-radius: 8px;">
+                                <strong style="color: #856404;">Web Development Project</strong><br>
+                                <small>Due: Dec 20, 2024</small>
+                            </div>
+                            <div style="margin-bottom: 1rem; padding: 1rem; background: #f8d7da; border-radius: 8px;">
+                                <strong style="color: #721c24;">AI Assignment</strong><br>
+                                <small>Due: Dec 18, 2024</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="student-courses" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">My Courses</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #667eea;">
+                            <h4 style="color: #1e3c72;">CIT 301 - Database Management</h4>
+                            <p style="color: #666; margin: 0.5rem 0;">Dr. F. Ibrahim</p>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Progress</span>
+                                    <span>75%</span>
+                                </div>
+                                <div style="background: #e9ecef; height: 8px; border-radius: 4px;">
+                                    <div style="background: #667eea; height: 100%; width: 75%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <button style="background: #667eea; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">View Course</button>
+                        </div>
+
+                        <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #28a745;">
+                            <h4 style="color: #1e3c72;">CIT 401 - Network Security</h4>
+                            <p style="color: #666; margin: 0.5rem 0;">Dr. S. Usman</p>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Progress</span>
+                                    <span>88%</span>
+                                </div>
+                                <div style="background: #e9ecef; height: 8px; border-radius: 4px;">
+                                    <div style="background: #28a745; height: 100%; width: 88%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <button style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">View Course</button>
+                        </div>
+
+                        <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #ff6b6b;">
+                            <h4 style="color: #1e3c72;">CIT 402 - Web Development</h4>
+                            <p style="color: #666; margin: 0.5rem 0;">Dr. H. Aliyu</p>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Progress</span>
+                                    <span>92%</span>
+                                </div>
+                                <div style="background: #e9ecef; height: 8px; border-radius: 4px;">
+                                    <div style="background: #ff6b6b; height: 100%; width: 92%; border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                            <button style="background: #ff6b6b; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">View Course</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="student-profile" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">My Profile</h3>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                            <div style="text-align: center;">
+                                <div style="width: 120px; height: 120px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white; font-size: 3rem;">SA</div>
+                                <button style="background: #667eea; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">Change Photo</button>
+                            </div>
+                            <div>
+                                <form>
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" value="Sulaiman Auwalu" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Student ID</label>
+                                        <input type="text" value="FUD/IT/2021/001" readonly style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; background: #f8f9fa;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" value="sulaiman.auwalu@fud.edu.ng" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" value="+234906000938" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Current Level</label>
+                                        <input type="text" value="200 Level" readonly style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; background: #f8f9fa;">
+                                    </div>
+                                    <button type="submit" class="submit-btn">Update Profile</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="student-assignments" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Assignments</h3>
+                    
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Assignment</th>
+                                    <th style="padding: 1rem; text-align: left;">Course</th>
+                                    <th style="padding: 1rem; text-align: left;">Due Date</th>
+                                    <th style="padding: 1rem; text-align: left;">Status</th>
+                                    <th style="padding: 1rem; text-align: left;">Grade</th>
+                                    <th style="padding: 1rem; text-align: left;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Database Design Project</td>
+                                    <td style="padding: 1rem;">CIT 301</td>
+                                    <td style="padding: 1rem;">Dec 20, 2024</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Submitted</span></td>
+                                    <td style="padding: 1rem;">A-</td>
+                                    <td style="padding: 1rem;"><button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">View</button></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">AI Algorithm Implementation</td>
+                                    <td style="padding: 1rem;">CIT 403</td>
+                                    <td style="padding: 1rem;">Dec 18, 2024</td>
+                                    <td style="padding: 1rem;"><span style="background: #dc3545; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Pending</span></td>
+                                    <td style="padding: 1rem;">-</td>
+                                    <td style="padding: 1rem;"><button style="background: #ff6b6b; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Submit</button></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Web Application Project</td>
+                                    <td style="padding: 1rem;">CIT 402</td>
+                                    <td style="padding: 1rem;">Dec 22, 2024</td>
+                                    <td style="padding: 1rem;"><span style="background: #ffc107; color: #212529; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">In Progress</span></td>
+                                    <td style="padding: 1rem;">-</td>
+                                    <td style="padding: 1rem;"><button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Continue</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="student-results" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Academic Results</h3>
+                    
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <h4 style="color: #1e3c72; margin-bottom: 1rem;">Current Semester (SECOND SEMESTER)</h4>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #f8f9fa;">
+                                    <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e0e0e0;">Course Code</th>
+                                    <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e0e0e0;">Course Title</th>
+                                    <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e0e0e0;">Credits</th>
+                                    <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e0e0e0;">Grade</th>
+                                    <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #e0e0e0;">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">CIT 301</td>
+                                    <td style="padding: 1rem;">Database Management Systems</td>
+                                    <td style="padding: 1rem;">3</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 4px;">A</span></td>
+                                    <td style="padding: 1rem;">5.0</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">CIT 401</td>
+                                    <td style="padding: 1rem;">Network Security</td>
+                                    <td style="padding: 1rem;">3</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 4px;">A-</span></td>
+                                    <td style="padding: 1rem;">4.5</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">CIT 402</td>
+                                    <td style="padding: 1rem;">Web Development</td>
+                                    <td style="padding: 1rem;">3</td>
+                                    <td style="padding: 1rem;"><span style="background: #ffc107; color: #212529; padding: 4px 8px; border-radius: 4px;">B+</span></td>
+                                    <td style="padding: 1rem;">3.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="margin-top: 1rem; text-align: right;">
+                            <strong style="color: #1e3c72;">Semester GPA: 4.33</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="student-gallery" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Department Gallery</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <div style="height: 200px; background: #667eea; display: flex; align-items: center; justify-content: center;">
+                                <img src="Faculty Computing.png" alt="Department Building" style="height: 100%; width: auto; max-width: 100%;">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>Department Building</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Modern IT department facility with state-of-the-art laboratories</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <div style="height: 200px; background: #28a745; display: flex; align-items: center; justify-content: center;">
+                                <img src="Sulaiman-malik.png" alt="Computer Laboratory" style="height: 100%; width: auto; max-width: 100%;">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>IT Students</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Talented IT Students</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <div style="height: 200px; background: #ff6b6b; display: flex; align-items: center; justify-content: center;">
+                                <img src="lab ss.png" alt="AI Research Lab" style="height: 100%; width: auto; max-width: 100%;">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>CRAI Research Lab</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Cutting-edge AI and machine learning research Programme</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <div style="height: 200px; background: #ffc107; display: flex; align-items: center; justify-content: center;">
+                                <img src="matriculation.png" alt="Graduation Ceremony" style="height: 100%; width: auto; max-width: 100%;">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>Matriculation Ceremony</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Fresh Admitted Computing Students Matriculation Ceremony</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Dashboard    <!-- Staff Dashboard -->
+    <div id="staffDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-nav">
+                <h2>Staff Dashboard</h2>
+                <div class="user-info">
+                    <div class="avatar">AI</div>
+                    <span>Mr Ahmad Ibrahim</span>
+                    <button onclick="logout()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; margin-left: 15px; cursor: pointer;">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="dashboard-link active" onclick="showDashboardSection('staff-overview')">📊 Dashboard</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('staff-newsletters')">📰 Newsletters</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('staff-timetables')">📅 Timetables</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('staff-courses')">📚 Courses</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('staff-students')">👥 Students</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('staff-reports')">📊 Reports</a></li>
+                </ul>
+            </div>
+            
+            <div class="main-panel">
+                <div id="staff-overview" class="dashboard-section">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Welcome Mr Ahmad Ibrahim</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">245</div>
+                            <div>Total Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15</div>
+                            <div>Active Courses</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">8</div>
+                            <div>Faculty Members</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div>Pending Tasks</div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="color: #1e3c72; margin-bottom: 1rem;">Recent Activities</h4>
+                        <div style="border-left: 4px solid #28a745; padding-left: 1rem; margin-bottom: 1rem;">
+                            <strong>Newsletter Published</strong><br>
+                            <small style="color: #666;">December Newsletter released - 1 hour ago</small>
+                        </div>
+                        <div style="border-left: 4px solid #667eea; padding-left: 1rem; margin-bottom: 1rem;">
+                            <strong>Timetable Updated</strong><br>
+                            <small style="color: #666;">Spring 2025 schedule finalized - 3 hours ago</small>
+                        </div>
+                        <div style="border-left: 4px solid #ff6b6b; padding-left: 1rem;">
+                            <strong>Course Registration</strong><br>
+                            <small style="color: #666;">25 new student registrations today</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="staff-newsletters" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Newsletter Management</h3>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <button onclick="showCreateNewsletterForm()" style="background: #28a745; color: white; border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem;">+ Create Newsletter</button>
+                    </div>
+
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Title</th>
+                                    <th style="padding: 1rem; text-align: left;">Date</th>
+                                    <th style="padding: 1rem; text-align: left;">Status</th>
+                                    <th style="padding: 1rem; text-align: left;">Views</th>
+                                    <th style="padding: 1rem; text-align: left;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">December 2024 Newsletter</td>
+                                    <td style="padding: 1rem;">Dec 15, 2024</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Published</span></td>
+                                    <td style="padding: 1rem;">1,234</td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem; margin-right: 5px;">Edit</button>
+                                        <button style="background: #dc3545; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">November 2024 Newsletter</td>
+                                    <td style="padding: 1rem;">Nov 15, 2024</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Published</span></td>
+                                    <td style="padding: 1rem;">987</td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem; margin-right: 5px;">Edit</button>
+                                        <button style="background: #dc3545; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="staff-timetables" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Timetable Management</h3>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <button style="background: #28a745; color: white; border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-size: 1rem; margin-right: 1rem;">+ Create Timetable</button>
+                        <select style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem;">
+                            <option>Select Level</option>
+                            <option>100 Level</option>
+                            <option>200 Level</option>
+                            <option>300 Level</option>
+                            <option>400 Level</option>
+                        </select>
+                    </div>
+
+                    <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <h4 style="margin-bottom: 1rem;">400 Level Timetable - Spring 2025</h4>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                                <thead>
+                                    <tr style="background: #f8f9fa;">
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Time</th>
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Monday</th>
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Tuesday</th>
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Wednesday</th>
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Thursday</th>
+                                        <th style="padding: 1rem; border: 1px solid #e0e0e0;">Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; font-weight: bold;">8:00-10:00</td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; background: #e8f4f8;">CIT 401<br><small>Network Security</small></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0;"></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; background: #f8e8e8;">CIT 402<br><small>Web Development</small></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0;"></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; background: #e8f8e8;">CIT 403<br><small>AI & ML</small></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; font-weight: bold;">10:00-12:00</td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0;"></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; background: #f8f4e8;">CIT 404<br><small>Project Management</small></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0;"></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0; background: #e8f4f8;">CIT 401 Lab<br><small>Network Lab</small></td>
+                                        <td style="padding: 1rem; border: 1px solid #e0e0e0;"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="staff-students" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Student Management</h3>
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Name</th>
+                                    <th style="padding: 1rem; text-align: left;">Student ID</th>
+                                    <th style="padding: 1rem; text-align: left;">Email</th>
+                                    <th style="padding: 1rem; text-align: left;">Level</th>
+                                    <th style="padding: 1rem; text-align: left;">Status</th>
+                                    <th style="padding: 1rem; text-align: left;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Sulaiman Auwalu</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/001</td>
+                                    <td style="padding: 1rem;">sulaiman.auwalu@fud.edu.ng</td>
+                                    <td style="padding: 1rem;">200 Level</td>
+                                    <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Active</span></td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">View</button>
+                                        <button style="background: #dc3545; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Remove</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Abdulmalik Abdullahi</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/002</td>
+                                    <td style="padding: 1rem;">abdul.malik@fud.edu.ng</td>
+                                    <td style="padding: 1rem;">200 Level</td>
+                                    <td style="padding: 1rem;"><span style="background: #ffc107; color: #212529; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Inactive</span></td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">View</button>
+                                        <button style="background: #28a745; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Activate</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lecturer Dashboard -->
+    <div id="lecturerDashboard" class="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-nav">
+                <h2>MR. ABBA DAUDA</h2>
+                <div class="user-info">
+                    <div class="avatar">SL</div>
+                    <span>LECTURER</span>
+                    <button onclick="logout()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; margin-left: 15px; cursor: pointer;">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="dashboard-link active" onclick="showDashboardSection('lecturer-overview')">📊 Dashboard</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('lecturer-courses')">📚 My Courses</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('lecturer-notes')">📄 Upload Notes</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('lecturer-assignments')">📝 Assignments</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('lecturer-attendance')">✅ Attendance</a></li>
+                    <li><a href="#" class="dashboard-link" onclick="showDashboardSection('lecturer-grades')">📊 Grade Book</a></li>
+                </ul>
+            </div>
+            
+            <div class="main-panel">
+                
+                
+                <div id="lecturer-overview" class="dashboard-section">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Welcome,MR. ABBA DAUDA</h3>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">4</div>
+                            <div>Teaching Courses</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">120</div>
+                            <div>Total Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">25</div>
+                            <div>Uploaded Notes</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">8</div>
+                            <div>Pending Grades</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                        <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h4 style="color: #1e3c72; margin-bottom: 1rem;">Today's Classes</h4>
+                            <div style="border-left: 4px solid #28a745; padding-left: 1rem; margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                                <strong>CIT 301 - Database Management</strong><br>
+                                <small style="color: #666;">10:00 AM - 12:00 PM | Room 204</small><br>
+                                <small style="color: #666;">35 students enrolled</small>
+                            </div>
+                            <div style="border-left: 4px solid #667eea; padding-left: 1rem; margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                                <strong>CIT 402 - Web Development</strong><br>
+                                <small style="color: #666;">2:00 PM - 4:00 PM | Lab 1</small><br>
+                                <small style="color: #666;">28 students enrolled</small>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h4 style="color: #1e3c72; margin-bottom: 1rem;">Quick Actions</h4>
+                            <button onclick="showDashboardSection('lecturer-notes')" style="display: block; width: 100%; margin-bottom: 1rem; background: #667eea; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer;">Upload Course Notes</button>
+                            <button onclick="showDashboardSection('lecturer-assignments')" style="display: block; width: 100%; margin-bottom: 1rem; background: #28a745; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer;">Create Assignment</button>
+                            <button onclick="showDashboardSection('lecturer-attendance')" style="display: block; width: 100%; background: #ff6b6b; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer;">Take Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="lecturer-courses" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">My Courses</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #667eea;">
+                            <h4 style="color: #1e3c72;">CIT 301 - Database Management</h4>
+                            <p style="color: #666; margin: 0.5rem 0;">35 students enrolled</p>
+                            <button style="background: #667eea; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">Manage Course</button>
+                        </div>
+                        <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 4px solid #28a745;">
+                            <h4 style="color: #1e3c72;">CIT 402 - Web Development</h4>
+                            <p style="color: #666; margin: 0.5rem 0;">28 students enrolled</p>
+                            <button style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;">Manage Course</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="lecturer-notes" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Upload Course Notes</h3>
+                    <form style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <div class="form-group">
+                            <label for="noteCourse">Select Course</label>
+                            <select id="noteCourse" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                                <option value="">Choose a course</option>
+                                <option value="CIT301">CIT 301 - Database Management</option>
+                                <option value="CIT402">CIT 402 - Web Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="noteTitle">Note Title</label>
+                            <input type="text" id="noteTitle" required placeholder="Enter note title">
+                        </div>
+                        <div class="form-group">
+                            <label for="noteFile">Upload File</label>
+                            <input type="file" id="noteFile" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Upload Note</button>
+                    </form>
+                </div>
+                
+                <div id="lecturer-assignments" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Assignments</h3>
+                    <form style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <label for="assignCourse">Select Course</label>
+                            <select id="assignCourse" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                                <option value="">Choose a course</option>
+                                <option value="CIT301">CIT 301 - Database Management</option>
+                                <option value="CIT402">CIT 402 - Web Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="assignTitle">Assignment Title</label>
+                            <input type="text" id="assignTitle" required placeholder="Enter assignment title">
+                        </div>
+                        <div class="form-group">
+                            <label for="assignDesc">Description</label>
+                            <textarea id="assignDesc" rows="4" required placeholder="Assignment details..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="assignDue">Due Date</label>
+                            <input type="date" id="assignDue" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Create Assignment</button>
+                    </form>
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Title</th>
+                                    <th style="padding: 1rem; text-align: left;">Course</th>
+                                    <th style="padding: 1rem; text-align: left;">Due Date</th>
+                                    <th style="padding: 1rem; text-align: left;">Submissions</th>
+                                    <th style="padding: 1rem; text-align: left;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Database Design Project</td>
+                                    <td style="padding: 1rem;">CIT 301</td>
+                                    <td style="padding: 1rem;">Dec 20, 2024</td>
+                                    <td style="padding: 1rem;">30</td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">View</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Web App Project</td>
+                                    <td style="padding: 1rem;">CIT 402</td>
+                                    <td style="padding: 1rem;">Dec 22, 2024</td>
+                                    <td style="padding: 1rem;">28</td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #667eea; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="lecturer-attendance" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Attendance</h3>
+                    <form style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                        <div class="form-group">
+                            <label for="attCourse">Select Course</label>
+                            <select id="attCourse" required style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                                <option value="">Choose a course</option>
+                                <option value="CIT301">CIT 301 - Database Management</option>
+                                <option value="CIT402">CIT 402 - Web Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attDate">Date</label>
+                            <input type="date" id="attDate" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Take Attendance</button>
+                    </form>
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Student Name</th>
+                                    <th style="padding: 1rem; text-align: left;">Student ID</th>
+                                    <th style="padding: 1rem; text-align: left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Sulaiman Auwali</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/00u</td>
+                                    <td style="padding: 1rem;">
+                                        <select>
+                                            <option>Present</option>
+                                            <option>Absent</option>
+                                            <option>Excused</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Abdulmalik Abdullahi</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/002</td>
+                                    <td style="padding: 1rem;">
+                                        <select>
+                                            <option>Present</option>
+                                            <option>Absent</option>
+                                            <option>Excused</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="lecturer-grades" class="dashboard-section" style="display: none;">
+                    <h3 style="color: #1e3c72; margin-bottom: 2rem;">Grade Book</h3>
+                    <div style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #667eea; color: white;">
+                                    <th style="padding: 1rem; text-align: left;">Student Name</th>
+                                    <th style="padding: 1rem; text-align: left;">Student ID</th>
+                                    <th style="padding: 1rem; text-align: left;">Course</th>
+                                    <th style="padding: 1rem; text-align: left;">Assignment</th>
+                                    <th style="padding: 1rem; text-align: left;">Grade</th>
+                                    <th style="padding: 1rem; text-align: left;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Sulaiman Auwalu</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/001</td>
+                                    <td style="padding: 1rem;">CIT 301</td>
+                                    <td style="padding: 1rem;">Database Design Project</td>
+                                    <td style="padding: 1rem;">
+                                        <input type="text" value="A-" style="width: 50px; padding: 4px;">
+                                    </td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #28a745; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Save</button>
+                                    </td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #eee;">
+                                    <td style="padding: 1rem;">Abdulmalik Abdullahi</td>
+                                    <td style="padding: 1rem;">FUD/IT/2021/002</td>
+                                    <td style="padding: 1rem;">CIT 301</td>
+                                    <td style="padding: 1rem;">Database Design Project</td>
+                                    <td style="padding: 1rem;">
+                                        <input type="text" value="B+" style="width: 50px; padding: 4px;">
+                                    </td>
+                                    <td style="padding: 1rem;">
+                                        <button style="background: #28a745; color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 0.8rem;">Save</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="mainFooter">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>The Department of Information Technology at Federal University Dutse is dedicated to excellence in teaching, research, and innovation in the field of IT.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home" onclick="showSection('home')">Home</a>
+                    <a href="#about" onclick="showSection('about')">About</a>
+                    <a href="#courses" onclick="showSection('courses')">Courses</a>
+                    <a href="#news" onclick="showSection('news')">News</a>
+                    <a href="#contact" onclick="showSection('contact')">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: it@fud.edu.ng</p>
+                    <p>Phone: +23412345678X</p>
+                    <p>Address: PMB 7156, Dutse, Jigawa State, Nigeria</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 Department of Information Technology, Federal University Dutse. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navigation and Section Display
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Hide dashboards if visible
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+            // Show header/footer when not logged in
+            document.getElementById('mainHeader').style.display = '';
+            document.getElementById('mainFooter').style.display = '';
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Modal controls
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        function showRegisterModal() {
+            closeModal('loginModal');
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        // User type selection in login modal
+        let currentUserType = 'student';
+        function setUserType(type) {
+            currentUserType = type;
+            document.querySelectorAll('.user-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.background = 'white';
+                btn.style.color = '#667eea';
+            });
+            let btn = document.querySelector('.user-type-btn[data-type="' + type + '"]');
+            btn.classList.add('active');
+            btn.style.background = '#667eea';
+            btn.style.color = 'white';
+        }
+
+        // Login handler (demo only)
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('loginModal');
+            document.querySelectorAll('.page-section').forEach(sec => sec.style.display = 'none');
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+            // Hide header/footer after login
+            document.getElementById('mainHeader').style.display = 'none';
+            document.getElementById('mainFooter').style.display = 'none';
+            if (currentUserType === 'student') {
+                document.getElementById('studentDashboard').classList.add('active');
+                showDashboardSection('student-overview');
+            } else if (currentUserType === 'staff') {
+                document.getElementById('staffDashboard').classList.add('active');
+                showDashboardSection('staff-overview');
+            } else if (currentUserType === 'lecturer') {
+                document.getElementById('lecturerDashboard').classList.add('active');
+                showDashboardSection('lecturer-overview');
+            }
+        }
+
+        // Registration handler (demo only)
+        function handleRegistration(e) {
+            e.preventDefault();
+            closeModal('registerModal');
+            alert('Registration successful! Please login.');
+            showLogin();
+        }
+
+        // Dashboard navigation
+        function showDashboardSection(sectionId) {
+            document.querySelectorAll('.dashboard-section').forEach(sec => sec.style.display = 'none');
+            let section = document.getElementById(sectionId);
+            if (section) section.style.display = 'block';
+            document.querySelectorAll('.dashboard-link').forEach(link => link.classList.remove('active'));
+            let sidebarLinks = document.querySelectorAll('.dashboard-link');
+            sidebarLinks.forEach(link => {
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(sectionId)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Logout
+        function logout() {
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+            // Show header/footer after logout
+            document.getElementById('mainHeader').style.display = '';
+            document.getElementById('mainFooter').style.display = '';
+            showSection('home');
+        }
+
+        // Contact form handler (demo only)
+        function submitContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for contacting us! We will respond soon.');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Show home section by default
+        showSection('home');
+    </script>
+</body>
+</html>
